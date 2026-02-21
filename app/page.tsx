@@ -1,65 +1,27 @@
-import Image from "next/image";
+// components/WhatsAppButton.jsx
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+
+export default function WhatsAppButton({ phoneNumber = "8801340319853", message = "Amigo! I wanna know more about you !" }) {
+  const [hovered, setHovered] = useState(false);
+
+  const encodedMessage = encodeURIComponent(message);
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="whatsapp-btn"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      aria-label="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="white">
+        <path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.477 2.027 7.782L0 32l8.437-2.01A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.795-1.867l-.487-.29-5.01 1.195 1.24-4.876-.317-.502A13.24 13.24 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.846c-.397-.2-2.35-1.16-2.715-1.29-.364-.133-.63-.2-.895.2-.265.396-1.028 1.29-1.26 1.556-.232.264-.464.298-.861.1-.397-.2-1.676-.618-3.192-1.97-1.18-1.052-1.977-2.35-2.209-2.748-.232-.397-.025-.612.174-.81.18-.178.397-.464.596-.696.2-.232.265-.397.397-.662.133-.265.067-.497-.033-.696-.1-.2-.895-2.157-1.226-2.953-.322-.775-.65-.67-.895-.682-.232-.012-.497-.015-.762-.015-.265 0-.696.1-1.06.497-.364.397-1.39 1.358-1.39 3.315 0 1.957 1.424 3.848 1.622 4.114.2.265 2.8 4.274 6.787 5.993.949.41 1.69.655 2.267.838.953.303 1.82.26 2.506.158.764-.113 2.35-.96 2.682-1.888.332-.928.332-1.723.232-1.888-.099-.166-.364-.265-.762-.464z" />
+      </svg>
+    </a>
   );
 }
